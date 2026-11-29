@@ -8,6 +8,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) — [SemVer](ht
 
 ## [Unreleased]
 
+## [3.2.4] - 2026-11-29
+
 ### Updated
 
 - Updated NuGet packages (.NET 10.0.15 servicing wave).
