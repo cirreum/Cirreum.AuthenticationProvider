@@ -40,7 +40,10 @@ public interface IAuthenticationBuilder {
 	/// </summary>
 	/// <param name="scheme">The authentication scheme name.</param>
 	/// <param name="subjectKind">The kind of subject authenticated by the scheme.</param>
-	/// <param name="profile">The authority for profile claims.</param>
+	/// <param name="profile">
+	/// The declared authority for profile claims. It is recorded for the scheme and does not
+	/// change how profile claims resolve.
+	/// </param>
 	/// <param name="roles">The authority for role claims.</param>
 	/// <returns>The builder, for chaining.</returns>
 	/// <remarks>
@@ -60,7 +63,10 @@ public interface IAuthenticationBuilder {
 	/// <typeparam name="THandler">The authentication handler type.</typeparam>
 	/// <param name="scheme">The authentication scheme name.</param>
 	/// <param name="subjectKind">The kind of subject authenticated by the scheme.</param>
-	/// <param name="profile">The authority for profile claims.</param>
+	/// <param name="profile">
+	/// The declared authority for profile claims. It is recorded for the scheme and does not
+	/// change how profile claims resolve.
+	/// </param>
 	/// <param name="roles">The authority for role claims.</param>
 	/// <param name="configureOptions">An optional callback used to configure the scheme.</param>
 	/// <returns>The builder, for chaining.</returns>

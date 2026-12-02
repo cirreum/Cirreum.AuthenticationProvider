@@ -12,7 +12,7 @@ using Cirreum.Security;
 /// </para>
 /// <para>
 /// Authority represents precedence, not exclusivity. When both the identity provider and application
-/// store supply a value, the configured authority takes precedence.
+/// store supply a value for roles, the configured authority takes precedence.
 /// </para>
 /// </remarks>
 public sealed class ClaimAuthoritySettings {
@@ -22,7 +22,9 @@ public sealed class ClaimAuthoritySettings {
 	/// given name, family name, and nickname.
 	/// </summary>
 	/// <remarks>
-	/// When both sources provide a claim, the configured authority's value takes precedence.
+	/// The value is recorded for the scheme and does not change how profile claims resolve: a
+	/// native claim is used when the token carries one, and a claim the application minted into
+	/// the token supplies the value otherwise.
 	/// </remarks>
 	public ClaimAuthority Profile { get; set; } = ClaimAuthority.Unspecified;
 

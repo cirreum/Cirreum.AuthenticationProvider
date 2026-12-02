@@ -59,10 +59,11 @@ Only an application that wrote its own registrar is affected, and only by one li
    ```
 
    `ApplicationStore` for `Roles` means roles resolve live per request, so a revocation takes
-   effect immediately rather than at the caller's next sign-in. `ApplicationStore` for `Profile`
-   means claims your application minted into the token win over the identity provider's native
-   ones. Each is a precedence rule — the declared side wins where both supply a value, and
-   neither side is prevented from supplying one.
+   effect immediately rather than at the caller's next sign-in. `Profile` is recorded for the
+   scheme and does not change how profile claims resolve: the identity provider's native claim
+   is used when the token carries one, and a claim your application minted into the token
+   supplies the value otherwise. Authority is a precedence rule — neither side is prevented
+   from supplying a value.
 
 ## What Didn't Change
 
