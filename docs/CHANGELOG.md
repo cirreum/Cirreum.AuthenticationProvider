@@ -8,6 +8,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) — [SemVer](ht
 
 ## [Unreleased]
 
+### Updated
+
+- Updated NuGet packages (.NET 10.0.16 security servicing wave).
+- Clarified the documentation of the `Profile` claim authority: the value is recorded and
+  does not change how profile claims resolve.
+
 ## [3.2.4] - 2026-11-29
 
 ### Updated
