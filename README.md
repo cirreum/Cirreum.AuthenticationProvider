@@ -31,9 +31,8 @@ It sits between individual authentication scheme packages and the runtime that c
 
 ### Scheme contracts
 
-- `ISchemeSelector` / `SchemeCategory` — per-request authentication scheme selection
+- `ISchemeSelector` / `IBearerSchemeSelector` — per-request authentication scheme selection
 - `CredentialTransport` — identifies where a scheme receives its credential
-- `ISignedRequestAlgorithm` and resolver — pluggable SignedRequest algorithms
 - `SessionTicket` contracts — HTTP-to-long-lived-connection authentication handoff
 
 ### Configuration
@@ -49,7 +48,6 @@ It sits between individual authentication scheme packages and the runtime that c
 - `IAuthenticationBuilder` — builder surface used by scheme packages to register and
   declare authentication schemes
 - `AudienceSchemeRegistration` — audience-to-scheme routing metadata
-- `SchemeClaimAuthorityRegistration` — per-scheme claim-authority metadata
 - `IRevokedCredentialProvider` — application-provided credential revocation state
 - `ConfigureCoordination(...)` / `AddDefaultCoordinationScope()` — authentication-specific
   coordination helpers

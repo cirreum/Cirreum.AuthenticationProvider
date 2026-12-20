@@ -8,6 +8,21 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) — [SemVer](ht
 
 ## [Unreleased]
 
+### Security
+
+- `SessionTicket.ToString()` no longer contains the ticket value. An application that logged a ticket wrote a
+  usable credential to its log.
+
+### Fixed
+
+- The documentation of `ISessionStore.RemoveBySubjectAsync` said that the framework calls it when a user is
+  revoked. It does not: the application has to, or a ticket that was already issued stays usable until it expires.
+- The README and the package description listed types that this package does not contain.
+
+### Updated
+
+- `Cirreum.Contracts` `6.3.0` → `6.4.1`.
+
 ## [3.2.5] - 2026-12-14
 
 ### Updated

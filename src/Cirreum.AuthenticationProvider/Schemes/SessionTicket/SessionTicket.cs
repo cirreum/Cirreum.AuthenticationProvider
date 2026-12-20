@@ -58,4 +58,15 @@ public sealed record SessionTicket {
 	/// </remarks>
 	public IReadOnlyDictionary<string, string>? Claims { get; init; }
 
+	/// <summary>
+	/// Returns the ticket's subject, scheme, expiration, channel and reference.
+	/// </summary>
+	/// <remarks>
+	/// <see cref="TicketValue"/> and <see cref="Claims"/> are left out, so that a logged ticket cannot be used.
+	/// </remarks>
+	public override string ToString() =>
+		$"{nameof(SessionTicket)} {{ {nameof(this.Subject)} = {this.Subject}, {nameof(this.Scheme)} = {this.Scheme}, "
+		+ $"{nameof(this.ExpiresAt)} = {this.ExpiresAt:O}, {nameof(this.Channel)} = {this.Channel}, "
+		+ $"{nameof(this.Reference)} = {this.Reference} }}";
+
 }

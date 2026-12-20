@@ -13,9 +13,9 @@ namespace Cirreum.AuthenticationProvider.SessionTicket;
 /// persistence track of choice.
 /// </para>
 /// <para>
-/// <see cref="RemoveBySubjectAsync"/> exists to support the connection-terminator flow
-/// — when an admin revokes a user, the framework walks all active
-/// tickets for that subject and removes them, then aborts any live connections.
+/// Revoking a user closes the user's live connections, but the framework does not remove
+/// tickets that were already issued. Call <see cref="RemoveBySubjectAsync"/> as part of the
+/// revocation, or such a ticket can open a new connection until it expires.
 /// </para>
 /// </remarks>
 public interface ISessionStore {
@@ -55,8 +55,8 @@ public interface ISessionStore {
 	ValueTask RemoveAsync(string ticketValue, CancellationToken cancellationToken);
 
 	/// <summary>
-	/// Removes all tickets bound to <paramref name="subject"/>. Used by the framework's
-	/// connection-terminator flow when admin actions revoke a user.
+	/// Removes all tickets bound to <paramref name="subject"/>. The application calls this when
+	/// it revokes a user; the framework does not.
 	/// </summary>
 	ValueTask RemoveBySubjectAsync(string subject, CancellationToken cancellationToken);
 
