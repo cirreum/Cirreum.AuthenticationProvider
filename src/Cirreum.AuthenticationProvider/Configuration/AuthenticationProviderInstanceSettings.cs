@@ -1,17 +1,11 @@
 namespace Cirreum.AuthenticationProvider.Configuration;
 
 using Cirreum.Providers.Configuration;
-using Microsoft.Extensions.Configuration;
 
 /// <summary>
 /// Abstract base class for authentication provider instance settings. Carries the
 /// common configuration properties shared by every authentication scheme instance.
 /// </summary>
-/// <remarks>
-/// Reflects the recognition of Authentication as a first-class provider pillar. The
-/// type-by-type rename from the deprecated <c>Cirreum.AuthorizationProvider</c> shape
-/// places this base in the Authentication pillar where it belongs.
-/// </remarks>
 public abstract class AuthenticationProviderInstanceSettings
 	: IProviderInstanceSettings {
 
@@ -55,12 +49,5 @@ public abstract class AuthenticationProviderInstanceSettings
 	/// are answered separately.
 	/// </remarks>
 	public ClaimAuthoritySettings ClaimAuthority { get; set; } = new();
-
-	/// <summary>
-	/// Gets or sets the raw <see cref="IConfigurationSection"/> used to pass
-	/// provider-specific configuration to the authentication builder. This section
-	/// contains the detailed configuration for this instance.
-	/// </summary>
-	public IConfigurationSection? Section { get; set; }
 
 }

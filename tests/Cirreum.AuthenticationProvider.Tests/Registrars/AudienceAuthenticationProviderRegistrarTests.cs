@@ -2,8 +2,7 @@ namespace Cirreum.AuthenticationProvider.Tests.Registrars;
 
 using Cirreum.AuthenticationProvider;
 using Cirreum.Providers;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.Extensions.Configuration;
+using Cirreum.Security;
 using Microsoft.Extensions.DependencyInjection;
 
 /// <summary>
@@ -13,18 +12,6 @@ using Microsoft.Extensions.DependencyInjection;
 /// last), scheme-name derivation, and the collection-scoped instance-key guard.
 /// </summary>
 public class AudienceAuthenticationProviderRegistrarTests {
-
-	private static readonly IConfiguration EmptyConfiguration =
-		new ConfigurationBuilder().Build();
-
-	static AudienceAuthenticationProviderRegistrarTests() {
-		// One-shot process-global runtime-type switch; tolerate another test class
-		// having set it first — all suites in this assembly use WebApi.
-		try {
-			ProviderContext.SetRuntimeType(ProviderRuntimeType.WebApi);
-		} catch (InvalidOperationException) {
-		}
-	}
 
 	[Fact]
 	public void Register_EnabledInstance_ContributesAudienceSchemeRegistration() {
@@ -82,6 +69,30 @@ public class AudienceAuthenticationProviderRegistrarTests {
 
 		registrar.WebApiSchemes.Should().BeEquivalentTo(["descope"]);
 		registrar.WebAppSchemes.Should().BeEmpty();
+	}
+
+	[Fact]
+	public void Register_WebAppRuntime_UsesWebAppRegistrationPath() {
+		var services = new ServiceCollection();
+		var registrar = new TestAudienceRegistrar(ProviderRuntimeType.WebApp);
+		var settings = CreateSettings(("descope", "aud-descope", true));
+
+		registrar.Register(settings, new TestAuthenticationBuilder(services));
+
+		registrar.WebAppSchemes.Should().BeEquivalentTo(["descope"]);
+		registrar.WebApiSchemes.Should().BeEmpty();
+	}
+
+	[Fact]
+	public void Register_DeclaresTheSchemeWithItsClaimAuthority() {
+		var settings = CreateSettings(("descope", "aud-descope", true));
+		settings.Instances["descope"].ClaimAuthority.Roles = ClaimAuthority.ApplicationStore;
+		var builder = new TestAuthenticationBuilder(new ServiceCollection());
+
+		new TestAudienceRegistrar().Register(settings, builder);
+
+		builder.Declared.Should().Equal(
+			("descope", SubjectKind.Human, ClaimAuthority.Unspecified, ClaimAuthority.ApplicationStore));
 	}
 
 	[Fact]

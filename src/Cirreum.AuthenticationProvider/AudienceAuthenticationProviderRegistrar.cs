@@ -30,6 +30,12 @@ public abstract class AudienceAuthenticationProviderRegistrar<TSettings, TInstan
 	where TInstanceSettings : AudienceAuthenticationProviderInstanceSettings
 	where TSettings : AuthenticationProviderSettings<TInstanceSettings> {
 
+	/// <summary>
+	/// The kind of host being composed. <see cref="ProviderContext"/> can be set once per process, so tests
+	/// override this to cover each kind.
+	/// </summary>
+	internal virtual ProviderRuntimeType RuntimeType => ProviderContext.GetRuntimeType();
+
 	/// <inheritdoc/>
 	protected override void RegisterScheme(
 		string key,
@@ -64,7 +70,7 @@ public abstract class AudienceAuthenticationProviderRegistrar<TSettings, TInstan
 
 		var instanceSection = builder.Configuration.GetSection(this.GetInstanceSectionPath(key));
 
-		if (ProviderContext.GetRuntimeType() == ProviderRuntimeType.WebApp) {
+		if (this.RuntimeType == ProviderRuntimeType.WebApp) {
 			this.AddAuthenticationForWebApp(instanceSection, settings, builder);
 		} else {
 			this.AddAuthenticationForWebApi(instanceSection, settings, builder);

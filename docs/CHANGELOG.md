@@ -8,6 +8,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) — [SemVer](ht
 
 ## [Unreleased]
 
+### Breaking
+
+- Targets `net11.0` only. `net10.0` applications stay on 3.x. See [MIGRATION-v4.md](MIGRATION-v4.md).
+- `AuthenticationProviderInstanceSettings.Section` is removed. Nothing set it or read it. A registrar gets the
+  instance's configuration section as an argument, or from `GetInstanceSectionPath`.
+
+### Changed
+
+- References `Cirreum.Contracts` 7.0.0-preview.2, `Cirreum.Providers` 2.0.0-preview.1 and
+  `Cirreum.Coordination` 2.0.0-preview.1.
+
 ## [3.2.6] - 2026-12-19
 
 ### Security

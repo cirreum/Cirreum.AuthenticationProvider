@@ -2,8 +2,7 @@ namespace Cirreum.AuthenticationProvider.Configuration;
 
 /// <summary>
 /// Abstract base class for header-based authentication provider instance settings.
-/// Used by schemes that read a credential from an HTTP header — API keys, the
-/// future RFC 9421 SignedRequest signatures, etc.
+/// Used by schemes that read a credential from an HTTP header, such as API keys.
 /// </summary>
 public abstract class HeaderAuthenticationProviderInstanceSettings
 	: AuthenticationProviderInstanceSettings {

@@ -2,6 +2,7 @@ namespace Cirreum.AuthenticationProvider.Tests.Registrars;
 
 using Cirreum.AuthenticationProvider;
 using Cirreum.AuthenticationProvider.Configuration;
+using Cirreum.Providers;
 using Cirreum.Security;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.Configuration;
@@ -17,9 +18,11 @@ internal sealed class TestAudienceInstanceSettings : AudienceAuthenticationProvi
 internal sealed class TestAudienceSettings : AuthenticationProviderSettings<TestAudienceInstanceSettings> {
 }
 
-internal sealed class TestAudienceRegistrar : AudienceAuthenticationProviderRegistrar<TestAudienceSettings, TestAudienceInstanceSettings> {
+internal sealed class TestAudienceRegistrar(ProviderRuntimeType runtimeType = ProviderRuntimeType.WebApi) : AudienceAuthenticationProviderRegistrar<TestAudienceSettings, TestAudienceInstanceSettings> {
 
 	public override string ProviderName => "TestAudience";
+
+	internal override ProviderRuntimeType RuntimeType => runtimeType;
 
 	// Audience-based schemes validate JWTs issued to people. The declaration is per provider,
 	// so the instance-key and scheme-derivation tests below all inherit it.
