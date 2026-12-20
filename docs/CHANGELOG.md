@@ -8,6 +8,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) — [SemVer](ht
 
 ## [Unreleased]
 
+## [3.2.6] - 2026-12-19
+
 ### Security
 
 - `SessionTicket.ToString()` no longer contains the ticket value. An application that logged a ticket wrote a
